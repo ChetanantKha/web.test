@@ -30,6 +30,7 @@ export async function middleware(request: NextRequest) {
   const isLoginPage = request.nextUrl.pathname === "/login";
   const isPublicRoute =
     request.nextUrl.pathname.startsWith("/api/cron/") ||
+    request.nextUrl.pathname.startsWith("/api/export/") ||
     request.nextUrl.pathname.startsWith("/confirm-finished/");
   if (isPublicRoute) return response;
 
