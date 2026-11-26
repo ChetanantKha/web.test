@@ -68,7 +68,7 @@ export default function SubstituteInstructorButton({
             router.refresh();
           });
         }}
-        className="active:scale-95 transition-transform duration-100 rounded-lg bg-gradient-to-r from-orange-500 to-red-600 px-2 py-1 text-xs text-white disabled:opacity-50"
+        className="active:scale-95 transition-transform duration-100 rounded-lg bg-gradient-to-r from-brand to-brand-dark px-2 py-1 text-xs text-white disabled:opacity-50"
       >
         {pending ? "..." : "ยืนยัน"}
       </button>

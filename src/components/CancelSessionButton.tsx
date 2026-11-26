@@ -26,7 +26,7 @@ export default function CancelSessionButton({ sessionId }: { sessionId: string }
             router.refresh();
           });
         }}
-        className="active:scale-95 transition-transform duration-100 rounded-lg border border-red-200 px-2 py-1 text-xs text-red-600 hover:bg-red-50 disabled:opacity-50"
+        className="active:scale-95 transition-transform duration-100 rounded-lg border border-accent/30 px-2 py-1 text-xs text-accent hover:bg-accent-soft disabled:opacity-50"
       >
         ยกเลิกคลาสนี้
       </button>

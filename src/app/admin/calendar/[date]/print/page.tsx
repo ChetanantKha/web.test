@@ -32,8 +32,8 @@ function printCourseLabel(courseType: string): string {
 }
 
 const COLUMN_THEMES = [
-  { header: "bg-blue-600", cell: "bg-blue-50", border: "border-blue-200" },
-  { header: "bg-orange-500", cell: "bg-orange-50", border: "border-orange-200" },
+  { header: "bg-brand", cell: "bg-brand-soft", border: "border-line" },
+  { header: "bg-brand", cell: "bg-brand-soft", border: "border-line" },
   { header: "bg-rose-500", cell: "bg-rose-50", border: "border-rose-200" },
   { header: "bg-emerald-600", cell: "bg-emerald-50", border: "border-emerald-200" },
   { header: "bg-violet-600", cell: "bg-violet-50", border: "border-violet-200" },
@@ -208,39 +208,39 @@ export default async function CalendarPrintPage({ params }: { params: Promise<{ 
           return (
             <div
               key={pageIndex}
-              className={`space-y-4 rounded-3xl border border-orange-100 bg-gradient-to-br from-orange-50 via-white to-blue-50 p-6 print:p-4 ${
+              className={`space-y-4 rounded-3xl border border-line bg-gradient-to-br from-brand-soft via-white to-brand-soft p-6 print:p-4 ${
                 pageIndex > 0 ? "print:break-before-page" : ""
               }`}
             >
               <div className="relative flex items-center justify-center gap-4 overflow-hidden py-2">
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute -left-6 -top-8 h-28 w-28 rounded-full bg-blue-200/50 blur-2xl"
+                  className="pointer-events-none absolute -left-6 -top-8 h-28 w-28 rounded-full bg-brand-soft/50 blur-2xl"
                 />
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-orange-200/50 blur-2xl"
+                  className="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-brand-soft/50 blur-2xl"
                 />
                 <Image
-                  src="/logo.jpg"
+                  src="/brand-logo.jpg"
                   alt="T-STAR Academy"
                   width={64}
                   height={64}
                   className="relative rounded-2xl shadow-md"
                 />
-                <div className="relative rounded-full bg-gradient-to-r from-orange-500 to-red-600 px-8 py-3 shadow-md">
+                <div className="relative rounded-full bg-gradient-to-r from-brand to-brand-dark px-8 py-3 shadow-md">
                   <h1 className="text-xl font-bold whitespace-nowrap text-white sm:text-2xl">
                     ตารางสอน T-STAR Academy
                   </h1>
                 </div>
               </div>
-              <p className="text-center text-lg font-medium text-blue-950">{formatThaiDate(date)}</p>
+              <p className="text-center text-lg font-medium text-navy">{formatThaiDate(date)}</p>
 
               <div className="overflow-x-auto">
-                <table className="w-full table-fixed border-separate border-spacing-0 overflow-hidden rounded-2xl border border-blue-950/20">
+                <table className="w-full table-fixed border-separate border-spacing-0 overflow-hidden rounded-2xl border border-navy/20">
                   <thead>
                     <tr>
-                      <th className="w-24 bg-blue-950 p-2 text-sm font-semibold text-white sm:w-28">เวลา</th>
+                      <th className="w-24 bg-navy p-2 text-sm font-semibold text-white sm:w-28">เวลา</th>
                       {pageInstructors.map((ins) => {
                         const theme = COLUMN_THEMES[colorIndexById.get(ins.id)! % COLUMN_THEMES.length];
                         return (
@@ -254,7 +254,7 @@ export default async function CalendarPrintPage({ params }: { params: Promise<{ 
                   <tbody>
                     {slotTimes.map((slot, rowIndex) => (
                       <tr key={slot}>
-                        <td className="h-11 border-b border-gray-300 bg-blue-50 p-2 text-center text-xs font-medium text-blue-950 sm:text-sm">
+                        <td className="h-11 border-b border-gray-300 bg-brand-soft p-2 text-center text-xs font-medium text-navy sm:text-sm">
                           {slot}-{addMinutes(slot, GRID_SLOT_MINUTES)}
                         </td>
                         {pageInstructors.map((ins, i) => {

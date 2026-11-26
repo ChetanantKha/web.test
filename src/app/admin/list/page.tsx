@@ -129,7 +129,7 @@ export default async function ListPage({
         </div>
         <div className="rounded-xl border border-gray-200 bg-white p-4">
           <p className="text-sm text-gray-500">คงเหลือ</p>
-          <p className={`text-lg font-semibold ${margin < 0 ? "text-red-600" : ""}`}>
+          <p className={`text-lg font-semibold ${margin < 0 ? "text-accent" : ""}`}>
             {margin.toLocaleString()} บาท
           </p>
         </div>

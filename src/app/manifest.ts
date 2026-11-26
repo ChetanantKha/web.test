@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "กรอกตารางเวลาและข้อมูลธุรกรรมของผู้สอนกีฬา",
     start_url: "/",
     display: "standalone",
-    background_color: "#fff7ed",
-    theme_color: "#152848",
+    background_color: "#f1f5fa",
+    theme_color: "#101f3c",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

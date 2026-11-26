@@ -51,7 +51,7 @@ export default function PackageRow({
             {COURSE_TYPE_LABEL[pkg.course_type as keyof typeof COURSE_TYPE_LABEL] ?? pkg.course_type} ·{" "}
             <span
               className={
-                isFull ? "font-medium text-red-600" : isLow ? "font-medium text-orange-600" : undefined
+                isFull ? "font-medium text-accent" : isLow ? "font-medium text-brand" : undefined
               }
             >
               {effectiveUsed}/{pkg.total_sessions} {unit}
@@ -61,7 +61,7 @@ export default function PackageRow({
             )}{" "}
             · {STATUS_LABEL[pkg.status]}
             {pkg.legacy_price != null && (
-              <span className="font-medium text-blue-600"> · ราคาเก่า ({pkg.legacy_price}/{pkg.legacy_payout})</span>
+              <span className="font-medium text-brand"> · ราคาเก่า ({pkg.legacy_price}/{pkg.legacy_payout})</span>
             )}
           </p>
           {pkg.notes && <p className="text-gray-400">{pkg.notes}</p>}
@@ -207,7 +207,7 @@ export default function PackageRow({
             <button
               type="submit"
               disabled={pending}
-              className="active:scale-95 transition-transform duration-100 rounded-lg bg-gradient-to-r from-orange-500 to-red-600 px-4 py-2 font-medium text-white disabled:opacity-50"
+              className="active:scale-95 transition-transform duration-100 rounded-lg bg-gradient-to-r from-brand to-brand-dark px-4 py-2 font-medium text-white disabled:opacity-50"
             >
               {pending ? "กำลังบันทึก..." : "บันทึก"}
             </button>
@@ -226,7 +226,7 @@ export default function PackageRow({
                   router.refresh();
                 });
               }}
-              className="active:scale-95 transition-transform duration-100 rounded-lg border border-red-200 px-4 py-2 text-red-600 hover:bg-red-50 disabled:opacity-50"
+              className="active:scale-95 transition-transform duration-100 rounded-lg border border-accent/30 px-4 py-2 text-accent hover:bg-accent-soft disabled:opacity-50"
             >
               ลบคอร์สนี้
             </button>

@@ -61,14 +61,14 @@ export default async function StudentProgressPrintPage({ params }: { params: Pro
         <PrintButton />
       </div>
 
-      <div className="space-y-4 rounded-3xl border border-orange-100 bg-gradient-to-br from-orange-50 via-white to-blue-50 p-6 print:p-4">
+      <div className="space-y-4 rounded-3xl border border-line bg-gradient-to-br from-brand-soft via-white to-brand-soft p-6 print:p-4">
         <div className="relative flex items-center justify-center gap-4 py-2">
-          <Image src="/logo.jpg" alt="T-STAR Academy" width={56} height={56} className="rounded-2xl shadow-md" />
-          <div className="rounded-full bg-gradient-to-r from-orange-500 to-red-600 px-8 py-3 shadow-md">
+          <Image src="/brand-logo.jpg" alt="T-STAR Academy" width={56} height={56} className="rounded-2xl shadow-md" />
+          <div className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-8 py-3 shadow-md">
             <h1 className="text-xl font-bold text-white">รายงานความคืบหน้า — {student.full_name}</h1>
           </div>
         </div>
-        <p className="text-center text-sm text-blue-950">ข้อมูล ณ วันที่ {formatThaiDate(today)}</p>
+        <p className="text-center text-sm text-navy">ข้อมูล ณ วันที่ {formatThaiDate(today)}</p>
 
         {graduated && (
           <p className="text-center text-sm font-semibold text-emerald-700">
@@ -81,11 +81,11 @@ export default async function StudentProgressPrintPage({ params }: { params: Pro
           <div className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm">
             {(Object.keys(scores) as (keyof typeof scores)[]).map((axis) => (
               <div key={axis}>
-                <span className="font-semibold text-blue-950">{STAT_AXIS_LABEL[axis]}</span>
+                <span className="font-semibold text-navy">{STAT_AXIS_LABEL[axis]}</span>
                 <span className="ml-2 text-gray-600">{scores[axis]}%</span>
               </div>
             ))}
-            <div className="col-span-2 mt-2 border-t border-gray-200 pt-2 text-base font-semibold text-orange-600">
+            <div className="col-span-2 mt-2 border-t border-gray-200 pt-2 text-base font-semibold text-brand">
               ความคืบหน้ารวม {progress}% / {GRADUATION_THRESHOLD_PERCENT}%
             </div>
           </div>
@@ -96,8 +96,8 @@ export default async function StudentProgressPrintPage({ params }: { params: Pro
             const tricks = SKILL_TRICKS.filter((t) => t.category === category);
             const locked = category !== "day1" && !day1Done;
             return (
-              <div key={category} className="rounded-xl border border-blue-950/10 bg-white/70 p-3">
-                <h3 className="mb-1 text-sm font-semibold text-blue-950">{SKILL_CATEGORY_LABEL[category]}</h3>
+              <div key={category} className="rounded-xl border border-navy/10 bg-white/70 p-3">
+                <h3 className="mb-1 text-sm font-semibold text-navy">{SKILL_CATEGORY_LABEL[category]}</h3>
                 <ul className="space-y-1 text-sm">
                   {tricks.map((trick) => {
                     const rating = ratings.get(trick.key);

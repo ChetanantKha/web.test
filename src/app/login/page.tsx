@@ -28,21 +28,16 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-6 p-4">
-      <Image
-        src="/logo.jpg"
-        alt="T-STAR Academy"
-        width={112}
-        height={112}
-        priority
-        className="rounded-2xl shadow-lg"
-      />
+    <div className="flex flex-1 flex-col items-center justify-center bg-gradient-to-br from-navy to-navy-2 p-4">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-sm space-y-4 rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+        className="w-full max-w-sm space-y-4 rounded-2xl border-t-4 border-accent bg-white p-8 shadow-xl"
       >
-        <h1 className="text-lg font-semibold">เข้าสู่ระบบ</h1>
-        <p className="text-sm text-gray-500">ระบบจัดการผู้สอนกีฬา — พิมพ์ชื่อเล่นของคุณ</p>
+        <div className="flex flex-col items-center gap-2 text-center">
+          <Image src="/brand-logo.jpg" alt="T-STAR Academy" width={96} height={96} priority className="rounded-2xl" />
+          <h1 className="text-2xl font-semibold text-navy">T-Star Academy</h1>
+          <p className="text-sm text-muted">ระบบจัดการตารางสอน — พิมพ์ชื่อเล่นของคุณ</p>
+        </div>
 
         <div className="space-y-1">
           <label className="block text-sm font-medium" htmlFor="nickname">
@@ -55,7 +50,7 @@ export default function LoginPage() {
             autoFocus
             value={nickname}
             onChange={(e) => setNickname(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+            className="w-full rounded-lg border border-line px-3 py-2 text-sm focus:border-brand focus:outline-none"
           />
         </div>
 
@@ -64,7 +59,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={pending}
-          className="active:scale-95 transition-transform duration-100 w-full rounded-lg bg-gradient-to-r from-orange-500 to-red-600 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className="active:scale-95 transition-transform duration-100 w-full rounded-lg bg-gradient-to-r from-brand to-brand-dark px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
         >
           {pending ? "กำลังเข้าสู่ระบบ..." : "เข้าสู่ระบบ"}
         </button>

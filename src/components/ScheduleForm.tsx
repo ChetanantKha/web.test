@@ -377,7 +377,7 @@ export default function ScheduleForm({
             {matchedPackage && (
               <p
                 className={`text-xs sm:col-span-2 ${
-                  matchedPackage.used_sessions >= matchedPackage.total_sessions ? "text-red-600" : "text-orange-700"
+                  matchedPackage.used_sessions >= matchedPackage.total_sessions ? "text-accent" : "text-brand-dark"
                 }`}
               >
                 {matchedPackage.used_sessions >= matchedPackage.total_sessions
@@ -387,7 +387,7 @@ export default function ScheduleForm({
             )}
 
             {mismatchedPackage && (
-              <p className="text-xs font-medium text-red-600 sm:col-span-2">
+              <p className="text-xs font-medium text-accent sm:col-span-2">
                 ⚠️ {studentNameValue.trim()} มีคอร์ส &quot;{COURSE_TYPE_LABEL[mismatchedPackage.course_type as CourseType]}
                 &quot; ค้างอยู่ (เหลือ {mismatchedPackage.total_sessions - mismatchedPackage.used_sessions}/
                 {mismatchedPackage.total_sessions} {packageUnitLabel(mismatchedPackage.course_type)}) แต่กำลังลงเป็น &quot;
@@ -482,7 +482,7 @@ export default function ScheduleForm({
         <button
           type="submit"
           disabled={pending || (bulkMode && checkedIds.size === 0)}
-          className="active:scale-95 transition-transform duration-100 rounded-lg bg-gradient-to-r from-orange-500 to-red-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className="active:scale-95 transition-transform duration-100 rounded-lg bg-gradient-to-r from-brand to-brand-dark px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
         >
           {pending ? "กำลังบันทึก..." : editing ? "บันทึกการแก้ไข" : bulkMode ? "จัดตารางทั้งหมด" : "จัดตาราง"}
         </button>
@@ -503,7 +503,7 @@ export default function ScheduleForm({
                 router.refresh();
               });
             }}
-            className="active:scale-95 transition-transform duration-100 rounded-lg border border-red-200 px-4 py-2 text-sm text-red-600 hover:bg-red-50 disabled:opacity-50"
+            className="active:scale-95 transition-transform duration-100 rounded-lg border border-accent/30 px-4 py-2 text-sm text-accent hover:bg-accent-soft disabled:opacity-50"
           >
             ยกเลิกคลาสนี้
           </button>

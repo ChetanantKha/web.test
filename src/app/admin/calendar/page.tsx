@@ -85,7 +85,7 @@ export default async function CalendarPage({
             >
               <span>{Number(date.slice(-2))}</span>
               {countByDate.get(date) ? (
-                <span className="mt-auto rounded-full bg-blue-100 px-1.5 py-0.5 text-xs text-blue-700">
+                <span className="mt-auto rounded-full bg-brand-soft px-1.5 py-0.5 text-xs text-brand">
                   {countByDate.get(date)} คลาส
                 </span>
               ) : null}

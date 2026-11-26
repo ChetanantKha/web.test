@@ -174,7 +174,7 @@ export default function PendingApprovals() {
               <span className="rounded-full bg-gray-100 px-2 py-1 text-gray-600">
                 {statusLabel.scheduled} {statusCounts.scheduled}
               </span>
-              <span className="rounded-full bg-blue-100 px-2 py-1 text-blue-700">
+              <span className="rounded-full bg-brand-soft px-2 py-1 text-brand">
                 {statusLabel.teaching} {statusCounts.teaching}
               </span>
               <span className="rounded-full bg-amber-100 px-2 py-1 text-amber-700">
@@ -189,7 +189,7 @@ export default function PendingApprovals() {
               <button
                 disabled={pending}
                 onClick={handleConfirmAllTeaching}
-                className="active:scale-95 transition-transform duration-100 mb-3 w-full rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-medium text-blue-700 hover:bg-blue-100 disabled:opacity-50"
+                className="active:scale-95 transition-transform duration-100 mb-3 w-full rounded-lg border border-line bg-brand-soft px-3 py-2 text-xs font-medium text-brand hover:bg-brand-soft disabled:opacity-50"
               >
                 ยืนยันแทนทั้งหมด ({statusCounts.teaching} รายการที่ยังไม่กดเสร็จ)
               </button>
@@ -229,7 +229,7 @@ export default function PendingApprovals() {
                   <button
                     disabled={pending}
                     onClick={() => handleApproveAll(group.instructorId)}
-                    className="active:scale-95 transition-transform duration-100 mt-2 w-full rounded-lg bg-gradient-to-r from-orange-500 to-red-600 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50"
+                    className="active:scale-95 transition-transform duration-100 mt-2 w-full rounded-lg bg-gradient-to-r from-brand to-brand-dark px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50"
                   >
                     อนุมัติทั้งหมด ({group.total.toLocaleString()} บาท)
                   </button>

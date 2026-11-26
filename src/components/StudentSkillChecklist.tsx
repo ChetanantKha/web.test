@@ -97,15 +97,15 @@ function TrickRow({
             onClick={() => pickLevel(lvl)}
             className={`rounded-full border px-2.5 py-1 text-xs font-medium ${
               rating?.level === lvl
-                ? "border-orange-500 bg-orange-500 text-white"
-                : "border-gray-300 bg-white text-gray-600 hover:border-orange-300"
+                ? "border-brand bg-brand text-white"
+                : "border-gray-300 bg-white text-gray-600 hover:border-brand/40"
             }`}
           >
             {lvl}. {LEVEL_LABEL[lvl]}
           </button>
         ))}
         {rating && (
-          <button type="button" disabled={locked || pending} onClick={clear} className="px-1 text-xs text-gray-400 hover:text-red-500">
+          <button type="button" disabled={locked || pending} onClick={clear} className="px-1 text-xs text-gray-400 hover:text-accent">
             ล้างค่า
           </button>
         )}
@@ -171,7 +171,7 @@ export default function StudentSkillChecklist({
 
         return (
           <div key={category} className="rounded-xl border border-gray-200 bg-white p-3">
-            <h3 className="mb-2 text-sm font-semibold text-blue-950">
+            <h3 className="mb-2 text-sm font-semibold text-navy">
               {SKILL_CATEGORY_LABEL[category]}
               {locked && <span className="ml-2 text-xs font-normal text-gray-400">(ต้องผ่าน Day 1 ก่อน)</span>}
             </h3>

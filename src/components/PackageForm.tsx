@@ -145,7 +145,7 @@ export default function PackageForm({
       <button
         type="submit"
         disabled={pending}
-        className="active:scale-95 transition-transform duration-100 rounded-lg bg-gradient-to-r from-orange-500 to-red-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+        className="active:scale-95 transition-transform duration-100 rounded-lg bg-gradient-to-r from-brand to-brand-dark px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
       >
         {pending ? "กำลังบันทึก..." : "เพิ่มคอร์ส"}
       </button>

@@ -98,10 +98,10 @@ export default function RejectedSessionAlert({ instructors }: { instructors: Ins
       {items.length > 0 && (
         <button
           onClick={() => setOpen(true)}
-          className="active:scale-95 transition-transform duration-100 fixed bottom-20 right-4 z-40 flex items-center gap-2 rounded-full bg-red-500 px-4 py-3 text-sm font-medium text-white shadow-lg hover:bg-red-600"
+          className="active:scale-95 transition-transform duration-100 fixed bottom-20 right-4 z-40 flex items-center gap-2 rounded-full bg-accent px-4 py-3 text-sm font-medium text-white shadow-lg hover:bg-accent"
         >
           ผู้สอนปฏิเสธคาบนอกเวลา
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-red-600">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-accent">
             {items.length}
           </span>
         </button>
@@ -156,7 +156,7 @@ export default function RejectedSessionAlert({ instructors }: { instructors: Ins
                       <button
                         disabled={pending || !selected}
                         onClick={() => handleSubstitute(item.id)}
-                        className="active:scale-95 transition-transform duration-100 rounded-lg bg-gradient-to-r from-orange-500 to-red-600 px-2 py-1 text-xs text-white disabled:opacity-50"
+                        className="active:scale-95 transition-transform duration-100 rounded-lg bg-gradient-to-r from-brand to-brand-dark px-2 py-1 text-xs text-white disabled:opacity-50"
                       >
                         ยืนยัน
                       </button>
@@ -183,7 +183,7 @@ export default function RejectedSessionAlert({ instructors }: { instructors: Ins
                       <button
                         disabled={pending}
                         onClick={() => handleDelete(item.id)}
-                        className="active:scale-95 transition-transform duration-100 rounded-lg border border-red-200 px-2 py-1 text-xs text-red-600 hover:bg-red-50 disabled:opacity-50"
+                        className="active:scale-95 transition-transform duration-100 rounded-lg border border-accent/30 px-2 py-1 text-xs text-accent hover:bg-accent-soft disabled:opacity-50"
                       >
                         ลบคาบนี้
                       </button>

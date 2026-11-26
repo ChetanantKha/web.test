@@ -43,7 +43,7 @@ export default async function StaffPage() {
 
       <Link
         href="/staff/students"
-        className="block rounded-xl border border-gray-200 bg-white p-3 text-sm font-medium text-blue-950 hover:border-orange-300"
+        className="block rounded-xl border border-gray-200 bg-white p-3 text-sm font-medium text-navy hover:border-brand/40"
       >
         นักเรียน &amp; เช็คลิสต์ท่า →
       </Link>

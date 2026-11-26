@@ -4,6 +4,23 @@
   --font-sans: var(--font-kanit);
 }
 
+/* Brand palette shared with T-Star POS (same hex values as its style.css) — use these
+   tokens (bg-navy, text-brand, border-line, …) instead of raw Tailwind color scales so a
+   future rebrand is a one-file change. */
+@theme {
+  --color-navy: #101f3c;
+  --color-navy-2: #233e76;
+  --color-brand: #2849a7;
+  --color-brand-dark: #1d397f;
+  --color-brand-soft: #e8eefc;
+  --color-accent: #bb2336;
+  --color-accent-soft: #ffe9e9;
+  --color-ink: #172640;
+  --color-muted: #52617b;
+  --color-line: #dce4ef;
+  --color-paper: #f1f5fa;
+}
+
 @media print {
   @page {
     size: A4 landscape;

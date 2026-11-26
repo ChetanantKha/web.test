@@ -57,7 +57,7 @@ export default function DayView({
                 }}
                 className={`rounded-lg border p-2 text-left text-xs ${
                   booked
-                    ? "border-blue-200 bg-blue-50 text-blue-800"
+                    ? "border-line bg-brand-soft text-brand-dark"
                     : "border-gray-200 bg-white text-gray-500 hover:bg-gray-50"
                 }`}
               >

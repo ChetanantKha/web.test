@@ -179,7 +179,7 @@ export default function InstructorRow({ profile, availability }: { profile: Prof
           <button
             type="submit"
             disabled={pending}
-            className="active:scale-95 transition-transform duration-100 rounded-lg bg-gradient-to-r from-orange-500 to-red-600 px-4 py-2 font-medium text-white disabled:opacity-50 sm:col-span-2"
+            className="active:scale-95 transition-transform duration-100 rounded-lg bg-gradient-to-r from-brand to-brand-dark px-4 py-2 font-medium text-white disabled:opacity-50 sm:col-span-2"
           >
             {pending ? "กำลังบันทึก..." : "บันทึก"}
           </button>

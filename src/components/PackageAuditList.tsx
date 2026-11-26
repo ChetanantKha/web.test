@@ -140,11 +140,11 @@ export default function PackageAuditList({
     <div className="space-y-4">
       {error && <ErrorAlert message={error} />}
 
-      <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm">
+      <div className="rounded-xl border border-line bg-brand-soft p-4 text-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="font-medium text-blue-900">คำนวณจำนวนที่ใช้ไปของทุกคอร์สใหม่</p>
-            <p className="text-blue-800">
+            <p className="font-medium text-navy">คำนวณจำนวนที่ใช้ไปของทุกคอร์สใหม่</p>
+            <p className="text-brand-dark">
               คำนวณจากคาบที่เชื่อมไว้จริงทั้งหมด แก้ปัญหาคอร์สที่นับผิดจากตอนที่ระบบยังนับทุกคาบเป็น 1
               เท่ากันหมด (ตอนนี้คอร์สที่คิดตามชั่วโมงจะหักตามชั่วโมงจริง ไม่ใช่นับครั้ง)
             </p>
@@ -153,27 +153,27 @@ export default function PackageAuditList({
             <button
               disabled={recalcPending}
               onClick={recalculateAll}
-              className="active:scale-95 transition-transform duration-100 whitespace-nowrap rounded-lg bg-gradient-to-r from-orange-500 to-red-600 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50"
+              className="active:scale-95 transition-transform duration-100 whitespace-nowrap rounded-lg bg-gradient-to-r from-brand to-brand-dark px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50"
             >
               {recalcPending ? "กำลังคำนวณ..." : `คำนวณใหม่ทั้งหมด (${allPackages.length} คอร์ส)`}
             </button>
             <button
               disabled={undoPending}
               onClick={undoRecalc}
-              className="active:scale-95 transition-transform duration-100 whitespace-nowrap rounded-lg border border-blue-300 px-3 py-1.5 text-xs font-medium text-blue-800 hover:bg-blue-100 disabled:opacity-50"
+              className="active:scale-95 transition-transform duration-100 whitespace-nowrap rounded-lg border border-brand/40 px-3 py-1.5 text-xs font-medium text-brand-dark hover:bg-brand-soft disabled:opacity-50"
             >
               {undoPending ? "กำลังคืนค่า..." : "คืนค่าเดิม (ยกเลิกการคำนวณ)"}
             </button>
           </div>
         </div>
         {recalcResults && (
-          <div className="mt-2 border-t border-blue-100 pt-2">
+          <div className="mt-2 border-t border-line pt-2">
             {recalcResults.length === 0 ? (
-              <p className="text-blue-700">ตัวเลขถูกต้องอยู่แล้วทุกคอร์ส ไม่มีอะไรต้องแก้</p>
+              <p className="text-brand">ตัวเลขถูกต้องอยู่แล้วทุกคอร์ส ไม่มีอะไรต้องแก้</p>
             ) : (
               <>
-                <p className="mb-1 font-medium text-blue-900">แก้ไปแล้ว {recalcResults.length} คอร์ส:</p>
-                <ul className="list-disc space-y-0.5 pl-5 text-blue-800">
+                <p className="mb-1 font-medium text-navy">แก้ไปแล้ว {recalcResults.length} คอร์ส:</p>
+                <ul className="list-disc space-y-0.5 pl-5 text-brand-dark">
                   {recalcResults.map((line, i) => (
                     <li key={i}>{line}</li>
                   ))}
@@ -183,13 +183,13 @@ export default function PackageAuditList({
           </div>
         )}
         {undoResults && (
-          <div className="mt-2 border-t border-blue-100 pt-2">
+          <div className="mt-2 border-t border-line pt-2">
             {undoResults.length === 0 ? (
-              <p className="text-blue-700">ไม่มีคอร์สที่ต้องคืนค่า (ยังไม่เคยกดคำนวณใหม่ หรือคืนไปแล้ว)</p>
+              <p className="text-brand">ไม่มีคอร์สที่ต้องคืนค่า (ยังไม่เคยกดคำนวณใหม่ หรือคืนไปแล้ว)</p>
             ) : (
               <>
-                <p className="mb-1 font-medium text-blue-900">คืนค่าแล้ว {undoResults.length} คอร์ส:</p>
-                <ul className="list-disc space-y-0.5 pl-5 text-blue-800">
+                <p className="mb-1 font-medium text-navy">คืนค่าแล้ว {undoResults.length} คอร์ส:</p>
+                <ul className="list-disc space-y-0.5 pl-5 text-brand-dark">
                   {undoResults.map((line, i) => (
                     <li key={i}>{line}</li>
                   ))}
@@ -230,7 +230,7 @@ export default function PackageAuditList({
               <button
                 disabled={pending}
                 onClick={() => fixAll(pkg, candidates)}
-                className="active:scale-95 transition-transform duration-100 rounded-lg bg-gradient-to-r from-orange-500 to-red-600 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50"
+                className="active:scale-95 transition-transform duration-100 rounded-lg bg-gradient-to-r from-brand to-brand-dark px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50"
               >
                 เชื่อมทั้งหมด ({candidates.length})
               </button>

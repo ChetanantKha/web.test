@@ -34,7 +34,7 @@ export default function StudentListView({
             <Link
               key={s.id}
               href={`${basePath}/${s.id}`}
-              className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-gray-200 bg-white p-3 shadow-sm hover:border-orange-300"
+              className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-gray-200 bg-white p-3 shadow-sm hover:border-brand/40"
             >
               <span className="min-w-0 truncate font-medium">
                 {s.full_name} {graduated && <span title="พร้อมเลื่อน Basic Slalom">🎓</span>}
@@ -46,9 +46,9 @@ export default function StudentListView({
                 <span>Backward {scores.backward}</span>
                 <span>Turning {scores.turning}</span>
                 <span>Breaking {scores.breaking}</span>
-                <span className="font-semibold text-orange-600">{progress}%</span>
+                <span className="font-semibold text-brand">{progress}%</span>
               </span>
-              <span className="shrink-0 text-xs font-semibold text-orange-600 sm:hidden">{progress}%</span>
+              <span className="shrink-0 text-xs font-semibold text-brand sm:hidden">{progress}%</span>
             </Link>
           );
         })}

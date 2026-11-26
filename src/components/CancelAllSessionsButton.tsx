@@ -21,7 +21,7 @@ export default function CancelAllSessionsButton({ date, sessionCount }: { date: 
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="rounded-lg border border-red-300 px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-50"
+        className="rounded-lg border border-accent/40 px-3 py-1.5 text-sm font-medium text-accent hover:bg-accent-soft"
       >
         ยกเลิกคลาสทั้งหมดวันนี้
       </button>
@@ -44,8 +44,8 @@ export default function CancelAllSessionsButton({ date, sessionCount }: { date: 
   }
 
   return (
-    <div className="space-y-2 rounded-xl border border-red-200 bg-red-50 p-3">
-      <p className="text-sm font-medium text-red-700">ยกเลิกคลาสทั้งหมด {sessionCount} คลาสในวันนี้</p>
+    <div className="space-y-2 rounded-xl border border-accent/30 bg-accent-soft p-3">
+      <p className="text-sm font-medium text-accent">ยกเลิกคลาสทั้งหมด {sessionCount} คลาสในวันนี้</p>
       <input
         value={reason}
         onChange={(e) => setReason(e.target.value)}
@@ -58,7 +58,7 @@ export default function CancelAllSessionsButton({ date, sessionCount }: { date: 
           type="button"
           disabled={pending}
           onClick={confirmCancel}
-          className="rounded-lg bg-red-600 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className="rounded-lg bg-accent px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
         >
           {pending ? "กำลังยกเลิก..." : "ยืนยันยกเลิกทั้งหมด"}
         </button>

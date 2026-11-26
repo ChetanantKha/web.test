@@ -61,11 +61,11 @@ export default function StudentDetailView({
         <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
           {(Object.keys(scores) as (keyof typeof scores)[]).map((axis) => (
             <div key={axis}>
-              <span className="font-semibold text-blue-950">{STAT_AXIS_LABEL[axis]}</span>
+              <span className="font-semibold text-navy">{STAT_AXIS_LABEL[axis]}</span>
               <span className="ml-2 text-gray-600">{scores[axis]}%</span>
             </div>
           ))}
-          <div className="col-span-2 mt-2 border-t border-gray-100 pt-2 font-semibold text-orange-600">
+          <div className="col-span-2 mt-2 border-t border-gray-100 pt-2 font-semibold text-brand">
             ความคืบหน้ารวม (รวม Day 1) {progress}% / {GRADUATION_THRESHOLD_PERCENT}%
           </div>
           {!day1Done && <div className="col-span-2 text-xs text-amber-600">ยังไม่ผ่าน Day 1 — ท่าในหมวดอื่นจะถูกล็อกไว้ก่อน</div>}

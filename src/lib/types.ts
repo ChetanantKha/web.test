@@ -81,7 +81,7 @@ export const statusLabel: Record<SessionStatus, string> = {
 
 export const statusColor: Record<SessionStatus, string> = {
   scheduled: "bg-gray-100 text-gray-600",
-  teaching: "bg-blue-100 text-blue-700",
+  teaching: "bg-brand-soft text-brand",
   finished: "bg-amber-100 text-amber-700",
   paid: "bg-green-100 text-green-700",
 };

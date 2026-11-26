@@ -3,12 +3,12 @@
 // truly static assets goes straight to the network: this app is almost entirely
 // authenticated/dynamic content, so caching pages or API responses would risk showing
 // stale or logged-out state.
-const CACHE_NAME = "tstar-static-v1";
+const CACHE_NAME = "tstar-static-v2";
 const STATIC_ASSETS = [
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/icon-512-maskable.png",
-  "/logo.jpg",
+  "/brand-logo.jpg",
 ];
 
 self.addEventListener("install", (event) => {
