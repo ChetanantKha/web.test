@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, useTransition } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { confirmFinished } from "@/app/staff/actions";
@@ -17,10 +17,10 @@ type DueSession = {
 
 export default function FinishPrompt({ instructorId }: { instructorId: string }) {
   const router = useRouter();
-  const [due, setDue] = useState<DueSession | null>(null);
+  const [due, setDue] = useState<DueSession[]>([]);
   const [snoozed, setSnoozed] = useState<Set<string>>(new Set());
+  const [confirming, setConfirming] = useState<Set<string>>(new Set());
   const [error, setError] = useState<string | null>(null);
-  const [pending, startTransition] = useTransition();
 
   const check = useCallback(async () => {
     const supabase = createClient();
@@ -32,14 +32,14 @@ export default function FinishPrompt({ instructorId }: { instructorId: string })
       .is("finished_at", null)
       .order("session_date", { ascending: true })
       .order("end_time", { ascending: true })
-      .limit(20);
+      .limit(50);
 
-    const overdue = ((data ?? []) as unknown as DueSession[]).find((s) => {
+    const overdue = ((data ?? []) as unknown as DueSession[]).filter((s) => {
       const end = new Date(`${s.session_date}T${s.end_time}+07:00`);
       return end.toISOString() <= nowIso;
     });
 
-    setDue(overdue ?? null);
+    setDue(overdue);
   }, [instructorId]);
 
   useEffect(() => {
@@ -49,53 +49,99 @@ export default function FinishPrompt({ instructorId }: { instructorId: string })
     return () => clearInterval(interval);
   }, [check]);
 
-  if (!due) return null;
+  const confirmOne = async (id: string) => {
+    setConfirming((prev) => new Set(prev).add(id));
+    const result = await confirmFinished(id);
+    setConfirming((prev) => {
+      const next = new Set(prev);
+      next.delete(id);
+      return next;
+    });
+    if (result?.error) {
+      setError(result.error);
+      return false;
+    }
+    setDue((prev) => prev.filter((s) => s.id !== id));
+    return true;
+  };
 
-  const isSnoozed = snoozed.has(due.id);
+  const confirmAll = async () => {
+    setError(null);
+    for (const s of due) {
+      if (!(await confirmOne(s.id))) break;
+    }
+    router.refresh();
+  };
 
-  if (isSnoozed) {
+  if (due.length === 0) return null;
+
+  const hasUnsnoozed = due.some((s) => !snoozed.has(s.id));
+
+  if (!hasUnsnoozed) {
     return (
       <button
-        onClick={() => setSnoozed((prev) => { const next = new Set(prev); next.delete(due.id); return next; })}
+        onClick={() => setSnoozed(new Set())}
         title="มีคลาสรอยืนยันว่าสอนเสร็จแล้ว กดเพื่อยืนยัน"
         className="active:scale-95 transition-transform duration-100 fixed right-4 top-4 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lg hover:bg-accent/90"
       >
-        !
+        {due.length > 1 ? due.length : "!"}
       </button>
     );
   }
 
+  const busy = confirming.size > 0;
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-sm space-y-3 rounded-xl bg-white p-5 shadow-xl">
-        <h2 className="font-semibold">ยืนยันการสอน</h2>
-        <p className="text-sm text-gray-600">
-          คุณสอนวันที่ {formatThaiDate(due.session_date)} เวลา {due.start_time.slice(0, 5)}-
-          {due.end_time.slice(0, 5)}{" "}
-          {due.student_name ? `(${due.student_name}) ` : ""}เสร็จแล้วหรือยัง?
-        </p>
+      <div className="flex max-h-[85vh] w-full max-w-sm flex-col gap-3 rounded-xl bg-white p-5 shadow-xl">
+        <div>
+          <h2 className="font-semibold">ยืนยันการสอน</h2>
+          <p className="text-sm text-gray-600">
+            มี {due.length} คลาสที่เลยเวลาแล้ว กด &quot;เสร็จแล้ว&quot; ทีละรายการได้เลย
+          </p>
+        </div>
         {error && <ErrorAlert message={error} />}
-        <div className="flex gap-2">
+        <ul className="-mx-1 flex-1 space-y-2 overflow-y-auto px-1">
+          {due.map((s) => {
+            const isConfirming = confirming.has(s.id);
+            return (
+              <li
+                key={s.id}
+                className="flex items-center justify-between gap-3 rounded-lg border border-line p-3"
+              >
+                <div className="min-w-0 text-sm">
+                  <div className="font-medium">
+                    {formatThaiDate(s.session_date)} · {s.start_time.slice(0, 5)}-{s.end_time.slice(0, 5)}
+                  </div>
+                  {s.student_name && <div className="truncate text-gray-600">{s.student_name}</div>}
+                </div>
+                <button
+                  disabled={isConfirming}
+                  onClick={async () => {
+                    setError(null);
+                    await confirmOne(s.id);
+                    router.refresh();
+                  }}
+                  className="active:scale-95 transition-transform duration-100 shrink-0 rounded-lg bg-gradient-to-r from-brand to-brand-dark px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
+                >
+                  {isConfirming ? "กำลังบันทึก…" : "เสร็จแล้ว"}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="flex flex-wrap gap-2">
+          {due.length > 1 && (
+            <button
+              disabled={busy}
+              onClick={confirmAll}
+              className="active:scale-95 transition-transform duration-100 rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+            >
+              ยืนยันทั้งหมด ({due.length})
+            </button>
+          )}
           <button
-            disabled={pending}
-            onClick={() => {
-              setError(null);
-              startTransition(async () => {
-                const result = await confirmFinished(due.id);
-                if (result?.error) {
-                  setError(result.error);
-                  return;
-                }
-                setDue(null);
-                router.refresh();
-              });
-            }}
-            className="active:scale-95 transition-transform duration-100 rounded-lg bg-gradient-to-r from-brand to-brand-dark px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-          >
-            เสร็จแล้ว
-          </button>
-          <button
-            onClick={() => setSnoozed((prev) => new Set(prev).add(due.id))}
+            onClick={() => setSnoozed(new Set(due.map((s) => s.id)))}
             className="active:scale-95 transition-transform duration-100 rounded-lg border border-gray-300 px-4 py-2 text-sm"
           >
             ยังไม่เสร็จ / เตือนภายหลัง
