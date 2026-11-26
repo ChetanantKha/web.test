@@ -148,10 +148,10 @@ export default function PendingApprovals() {
       {items.length > 0 && (
         <button
           onClick={() => setOpen(true)}
-          className="active:scale-95 transition-transform duration-100 fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full bg-amber-500 px-4 py-3 text-sm font-medium text-white shadow-lg hover:bg-amber-600"
+          className="active:scale-95 transition-transform duration-100 fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full bg-accent px-4 py-3 text-sm font-medium text-white shadow-lg hover:bg-accent/90"
         >
           รออนุมัติจ่ายเงิน
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-amber-600">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-accent">
             {items.length}
           </span>
         </button>

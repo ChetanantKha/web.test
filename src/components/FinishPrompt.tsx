@@ -58,7 +58,7 @@ export default function FinishPrompt({ instructorId }: { instructorId: string })
       <button
         onClick={() => setSnoozed((prev) => { const next = new Set(prev); next.delete(due.id); return next; })}
         title="มีคลาสรอยืนยันว่าสอนเสร็จแล้ว กดเพื่อยืนยัน"
-        className="active:scale-95 transition-transform duration-100 fixed right-4 top-4 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-amber-500 text-white shadow-lg hover:bg-amber-600"
+        className="active:scale-95 transition-transform duration-100 fixed right-4 top-4 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lg hover:bg-accent/90"
       >
         !
       </button>
