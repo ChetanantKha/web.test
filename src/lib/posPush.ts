@@ -36,29 +36,44 @@ export function toPosSession(s: PosSessionRow) {
 
 const POS_PUSH_URL = process.env.POS_PUSH_URL ?? "https://tstock-pos.hifha-chettanant.workers.dev/api/academy/sessions";
 
-/** Sends a just-confirmed class to POS v2 after the response is sent, so the click never waits on
- *  POS. Best effort: if POS is unreachable the class still arrives with POS's next cron run. */
+async function postToPos(payload: { sessions?: unknown[]; removed?: string[] }, label: string) {
+  const secret = process.env.SYNC_SERVICE_SECRET;
+  if (!secret) return;
+  try {
+    const res = await fetch(POS_PUSH_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Sync-Secret": secret },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) console.error(`POS push (${label}) failed: ${res.status}`);
+  } catch (e) {
+    console.error(`POS push (${label}) failed`, e);
+  }
+}
+
+/** Sends a class to POS v2 after the response is sent, so the click never waits on POS — used when
+ *  a class is confirmed finished and when a finished class is edited. Unfinished classes are skipped
+ *  (POS only mirrors finished ones). Best effort: POS's backup cron catches anything missed. */
 export function pushFinishedToPos(sessionId: string) {
   after(async () => {
-    const secret = process.env.SYNC_SERVICE_SECRET;
-    if (!secret) return;
-    try {
-      const supabase = createServiceClient();
-      const { data } = await supabase
-        .from("sessions")
-        .select(`${POS_SESSION_SELECT}, finished_at`)
-        .eq("id", sessionId)
-        .single();
-      if (!data?.finished_at) return;
-      const res = await fetch(POS_PUSH_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Sync-Secret": secret },
-        body: JSON.stringify({ sessions: [toPosSession(data as unknown as PosSessionRow)] }),
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!res.ok) console.error(`POS push for ${sessionId} failed: ${res.status}`);
-    } catch (e) {
-      console.error(`POS push for ${sessionId} failed`, e);
+    const supabase = createServiceClient();
+    const { data } = await supabase
+      .from("sessions")
+      .select(`${POS_SESSION_SELECT}, finished_at`)
+      .eq("id", sessionId)
+      .single();
+    if (!data?.finished_at) return;
+    await postToPos({ sessions: [toPosSession(data as unknown as PosSessionRow)] }, sessionId);
+  });
+}
+
+/** Tells POS v2 these classes were deleted, after the response is sent. Ids POS never had are ignored. */
+export function pushRemovedToPos(sessionIds: string[]) {
+  if (!sessionIds.length) return;
+  after(async () => {
+    for (let i = 0; i < sessionIds.length; i += 200) {
+      await postToPos({ removed: sessionIds.slice(i, i + 200) }, `remove ${sessionIds.length}`);
     }
   });
 }

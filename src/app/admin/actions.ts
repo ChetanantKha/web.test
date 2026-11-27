@@ -7,7 +7,7 @@ import { durationHours } from "@/lib/slots";
 import { isDurationScaled, isFixedCourseType, isPackageCourseType } from "@/lib/courseTypes";
 import { dayOfWeekOf, isWithinAvailability, saveAvailability } from "@/lib/availability";
 import { resolvePricing, resolveLegacyPricing, roundMoney } from "@/lib/pricing";
-import { pushFinishedToPos } from "@/lib/posPush";
+import { pushFinishedToPos, pushRemovedToPos } from "@/lib/posPush";
 
 async function requireAdmin() {
   const supabase = await createClient();
@@ -411,6 +411,7 @@ export async function updateSchedule(sessionId: string, formData: FormData) {
       new_data: { ...existing, ...fields, price, instructor_payout },
     });
 
+    pushFinishedToPos(sessionId);
     revalidatePath("/admin");
     revalidatePath("/admin/list");
   });
@@ -441,6 +442,7 @@ export async function deleteSchedule(sessionId: string) {
       new_data: null,
     });
 
+    pushRemovedToPos([sessionId]);
     revalidatePath("/admin");
     revalidatePath("/admin/list");
     revalidatePath("/admin/packages");
@@ -459,10 +461,15 @@ export async function cancelAllSessionsForDate(date: string, reason: string | nu
 
     const { data: sessions } = await supabase.from("sessions").select("*").eq("session_date", date);
     const toCancel = sessions ?? [];
+    const cancelledIds: string[] = [];
 
     for (const existing of toCancel) {
       const { error } = await supabase.from("sessions").delete().eq("id", existing.id);
-      if (error) throw new Error(error.message);
+      if (error) {
+        pushRemovedToPos(cancelledIds);
+        throw new Error(error.message);
+      }
+      cancelledIds.push(existing.id);
 
       await unlinkFromPackage(
         supabase,
@@ -480,6 +487,7 @@ export async function cancelAllSessionsForDate(date: string, reason: string | nu
       });
     }
 
+    pushRemovedToPos(cancelledIds);
     revalidatePath("/admin");
     revalidatePath("/admin/list");
     revalidatePath("/admin/packages");
@@ -545,6 +553,7 @@ export async function substituteInstructor(sessionId: string, newInstructorId: s
       new_data: { ...existing, ...update },
     });
 
+    pushFinishedToPos(sessionId);
     revalidatePath("/admin");
     revalidatePath("/admin/list");
   });
