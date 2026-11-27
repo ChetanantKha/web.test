@@ -33,6 +33,7 @@ export default function ScheduleForm({
   packages,
   editing,
   prefillStart,
+  prefillInstructorId = null,
   onDone,
 }: {
   date: string;
@@ -41,6 +42,7 @@ export default function ScheduleForm({
   packages: CoursePackage[];
   editing: Session | null;
   prefillStart: string | null;
+  prefillInstructorId?: string | null;
   onDone: () => void;
 }) {
   const router = useRouter();
@@ -54,7 +56,7 @@ export default function ScheduleForm({
   const [bulkMode, setBulkMode] = useState(false);
   const [checkedIds, setCheckedIds] = useState<Set<string>>(new Set());
   const [bulkCourseTypes, setBulkCourseTypes] = useState<Record<string, CourseType>>({});
-  const [selectedInstructorId, setSelectedInstructorId] = useState(editing?.instructor_id ?? "");
+  const [selectedInstructorId, setSelectedInstructorId] = useState(editing?.instructor_id ?? prefillInstructorId ?? "");
   const [studentNameValue, setStudentNameValue] = useState(editing?.student_name ?? "");
 
   const matchedPackage =

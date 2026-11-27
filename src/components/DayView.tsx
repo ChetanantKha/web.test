@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import ScheduleForm from "@/components/ScheduleForm";
 import StatusBadge from "@/components/StatusBadge";
 import type { CoursePackage, Session } from "@/lib/types";
@@ -14,6 +14,8 @@ export default function DayView({
   instructors,
   studentNames,
   packages,
+  initialStart = null,
+  initialInstructorId = null,
 }: {
   date: string;
   slotTimes: string[];
@@ -21,10 +23,17 @@ export default function DayView({
   instructors: Instructor[];
   studentNames: string[];
   packages: CoursePackage[];
+  initialStart?: string | null;
+  initialInstructorId?: string | null;
 }) {
   const [editing, setEditing] = useState<Session | null>(null);
-  const [prefillStart, setPrefillStart] = useState<string | null>(null);
+  const [prefillStart, setPrefillStart] = useState<string | null>(initialStart);
+  const [prefillInstructorId, setPrefillInstructorId] = useState<string | null>(initialInstructorId);
   const formAnchor = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (initialStart) formAnchor.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [initialStart]);
 
   const slotIsBooked = useMemo(() => {
     return (slot: string) =>
@@ -78,9 +87,11 @@ export default function DayView({
           packages={packages}
           editing={editing}
           prefillStart={prefillStart}
+          prefillInstructorId={prefillInstructorId}
           onDone={() => {
             setEditing(null);
             setPrefillStart(null);
+            setPrefillInstructorId(null);
           }}
         />
       </div>

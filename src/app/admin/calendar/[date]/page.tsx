@@ -7,7 +7,13 @@ import { buildSlotTimes } from "@/lib/slots";
 import { formatThaiDate } from "@/lib/date";
 import type { CoursePackage, Session } from "@/lib/types";
 
-export default async function CalendarDayPage({ params }: { params: Promise<{ date: string }> }) {
+export default async function CalendarDayPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ date: string }>;
+  searchParams: Promise<{ start?: string; instructor?: string }>;
+}) {
   const supabase = await createClient();
   const {
     data: { session },
@@ -19,6 +25,7 @@ export default async function CalendarDayPage({ params }: { params: Promise<{ da
   if (profile?.role !== "admin") redirect("/staff");
 
   const { date } = await params;
+  const { start, instructor } = await searchParams;
 
   const [{ data: settings }, { data: instructors }, { data: sessions }, { data: allStudentNames }, { data: packages }] =
     await Promise.all([
@@ -37,6 +44,10 @@ export default async function CalendarDayPage({ params }: { params: Promise<{ da
       supabase.from("sessions").select("student_name").not("student_name", "is", null),
       supabase.from("course_packages").select("*").eq("status", "active"),
     ]);
+
+  // Prefill from a link (e.g. the T-STAR Office front desk): ?start=14:00&instructor=<profile id>
+  const initialStart = start && /^\d{2}:\d{2}$/.test(start) ? start : null;
+  const initialInstructorId = instructor && (instructors ?? []).some((i) => i.id === instructor) ? instructor : null;
 
   const studentNames = [...new Set((allStudentNames ?? []).map((s) => s.student_name).filter(Boolean))] as string[];
 
@@ -69,6 +80,8 @@ export default async function CalendarDayPage({ params }: { params: Promise<{ da
         instructors={instructors ?? []}
         studentNames={studentNames}
         packages={(packages ?? []) as CoursePackage[]}
+        initialStart={initialStart}
+        initialInstructorId={initialInstructorId}
       />
     </div>
   );
