@@ -7,6 +7,7 @@ import { durationHours } from "@/lib/slots";
 import { isDurationScaled, isFixedCourseType, isPackageCourseType } from "@/lib/courseTypes";
 import { dayOfWeekOf, isWithinAvailability, saveAvailability } from "@/lib/availability";
 import { resolvePricing, resolveLegacyPricing, roundMoney } from "@/lib/pricing";
+import { pushFinishedToPos } from "@/lib/posPush";
 
 async function requireAdmin() {
   const supabase = await createClient();
@@ -574,6 +575,7 @@ export async function adminConfirmFinished(sessionId: string) {
       new_data: { ...existing, finished_by: adminId, finished_at: new Date().toISOString() },
     });
 
+    pushFinishedToPos(sessionId);
     revalidatePath("/admin");
   });
 }

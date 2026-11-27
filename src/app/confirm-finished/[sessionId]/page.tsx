@@ -3,6 +3,7 @@ import { createServiceClient } from "@/lib/supabase/service";
 import { verifyFinishToken } from "@/lib/confirmToken";
 import { COURSE_TYPE_LABEL, type CourseType } from "@/lib/courseTypes";
 import { formatThaiDate } from "@/lib/date";
+import { pushFinishedToPos } from "@/lib/posPush";
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -93,6 +94,7 @@ export default async function ConfirmFinishedPage({
     old_data: existing,
     new_data: { ...existing, finished_by: existing.instructor_id, finished_at: now },
   });
+  pushFinishedToPos(sessionId);
 
   return (
     <Shell>

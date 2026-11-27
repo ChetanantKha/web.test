@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase/service";
+import { POS_SESSION_SELECT, toPosSession } from "@/lib/posPush";
 
 /**
  * Read-only export for the T-Star POS v2 sync job (polling, every few
@@ -30,29 +31,14 @@ export async function GET(request: NextRequest) {
 
   const { data, error } = await supabase
     .from("sessions")
-    .select(
-      "id, student_name, session_date, start_time, end_time, course_type, price, instructor_payout, profiles!instructor_id(full_name)",
-    )
+    .select(POS_SESSION_SELECT)
     .not("finished_at", "is", null)
     .order("session_date", { ascending: true })
     .limit(2000);
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
-  const sessions = (data ?? []).map((s) => {
-    const instructor = s.profiles as unknown as { full_name: string } | null;
-    return {
-      id: s.id,
-      instructor_name: instructor?.full_name ?? "(ไม่พบชื่อผู้สอน)",
-      student_name: s.student_name ?? "(ไม่ระบุชื่อ)",
-      course_type: s.course_type,
-      price: s.price, // whole THB — sync job multiplies by 100
-      instructor_payout: s.instructor_payout, // whole THB — sync job multiplies by 100
-      day: s.session_date,
-      start_time: s.start_time,
-      end_time: s.end_time,
-    };
-  });
+  const sessions = (data ?? []).map(toPosSession);
 
   return NextResponse.json({ sessions });
 }

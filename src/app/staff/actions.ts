@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { saveAvailability } from "@/lib/availability";
+import { pushFinishedToPos } from "@/lib/posPush";
 
 /** Server Action errors that reach the client via `throw` have their message redacted
  *  to a generic placeholder in production builds of this Next.js version — every exported
@@ -45,6 +46,7 @@ export async function confirmFinished(sessionId: string) {
       new_data: { ...existing, finished_by: user.id, finished_at: new Date().toISOString() },
     });
 
+    pushFinishedToPos(sessionId);
     revalidatePath("/staff");
   });
 }
